@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daijobu — Cozy GBA Multiplayer Hangout</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <!-- JUMP-IN LOGIN OVERLAY -->
+  <div id="login-overlay" class="modal-backdrop">
+    <div class="rpg-box login-card">
+      <div class="login-title">✦ DAIJOBU ✦</div>
+      <div class="login-sub">Cozy 2D GBA Hangout • Chat • Synced Jukebox • Arcade</div>
+      <form id="login-form">
+        <label class="field-label">Username <small>(saves your character &amp; custom pixel art)</small></label>
+        <input id="login-username" type="text" maxlength="20" placeholder="Enter your name..." required autocomplete="off" />
+
+        <label class="field-label">Starting Room</label>
+        <select id="login-room-theme">
+          <option value="square">Sunlit Square (Town Plaza)</option>
+          <option value="village2">Village Hall (Library &amp; Market)</option>
+          <option value="lake">Whispering Lake (Fishing Pier)</option>
+          <option value="cafe">Amber Café (Cozy Lounge)</option>
+          <option value="arcade">Starlight Arcade (Chess &amp; Crash Turbo)</option>
+        </select>
+
+        <div class="radio-row">
+          <label><input type="radio" name="room-mode" value="public" checked /> Public Lobby</label>
+          <label><input id="login-mode-private" type="radio" name="room-mode" value="private" /> Private Friend Room</label>
+        </div>
+
+        <div id="private-code-row" class="private-code-row hidden">
+          <input id="login-private-code" type="text" maxlength="12" placeholder="Room code (e.g. COZY42)" />
+          <button type="button" id="btn-gen-code" class="rpg-btn small">Random</button>
+        </div>
+
+        <button type="submit" class="rpg-btn primary full">Jump Into Lobby ▶</button>
+      </form>
+      <div class="login-hint">
+        Controls: <b>WASD / Arrows</b> Move &amp; Jump • <b>E</b> Interact / Sit / Pet Cat • <b>1-8</b> Emotes • <b>Enter</b> Chat
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN GAME SHELL -->
+  <div class="app-shell">
+    <!-- TOP COZY RPG HUD -->
+    <header class="top-hud rpg-bar">
+      <div class="hud-left">
+        <span class="brand">✦ DAIJOBU</span>
+        <div class="room-tabs">
+          <button class="tab-btn" data-room-btn="lake">Whispering Lake</button>
+          <button class="tab-btn active" data-room-btn="square">Sunlit Square</button>
+          <button class="tab-btn" data-room-btn="village2">Village Hall</button>
+          <button class="tab-btn" data-room-btn="cafe">Amber Café</button>
+          <button class="tab-btn" data-room-btn="arcade">Starlight Arcade</button>
+        </div>
+        <button id="private-badge" class="pill-btn" title="Copy room invite link">Public Lobby</button>
+      </div>
+
+      <div class="hud-right">
+        <div class="mood-group" title="Room Time &amp; Weather">
+          <button class="icon-btn" data-mood-btn="morning" title="Morning">☀️</button>
+          <button class="icon-btn active" data-mood-btn="sunset" title="Golden Sunset">🌇</button>
+          <button class="icon-btn" data-mood-btn="night" title="Cozy Night">🌙</button>
+          <button id="btn-rain" class="icon-btn" title="Toggle Cozy Rain">🌧️</button>
+        </div>
+
+        <button id="btn-open-jukebox" class="rpg-btn small">
+          <span id="hud-now-playing">♪ Jukebox</span>
+        </button>
+
+        <div class="vol-wrap">
+          <button id="btn-mute" class="icon-btn" title="Mute/Unmute">🔊</button>
+          <input id="hud-volume" type="range" min="0" max="100" value="45" title="Volume" />
+        </div>
+
+        <div class="voice-group" title="Room Voice Chat (Press V to mute/unmute)">
+          <button id="btn-voice-join" class="rpg-btn small">🎙️ Join Voice</button>
+          <button id="btn-voice-mute" class="rpg-btn small hidden" title="Toggle Mic (V)">🎙️ Mic On</button>
+          <button id="btn-voice-deafen" class="icon-btn hidden" title="Deafen/Undeafen">🎧</button>
+          <button id="btn-voice-settings" class="icon-btn" title="Voice Quality &amp; Mic Settings">⚙️</button>
+          <button id="btn-voice-leave" class="rpg-btn tiny danger hidden" title="Leave Voice">✕</button>
+        </div>
+
+        <button id="btn-open-fish-bag" class="rpg-btn small" title="View Caught Lake Creatures">🐟 Fish Bag</button>
+        <button id="btn-open-studio" class="rpg-btn accent small">🎨 Pixel Studio</button>
+        <span id="hud-username" class="user-tag">Traveler</span>
+        <span id="hud-online" class="online-tag">1 here</span>
+        <span id="conn-status" class="conn-badge">...</span>
+      </div>
+    </header>
+
+    <!-- MAIN 2D SIDESCROLLER CANVAS STAGE -->
+    <main class="stage-wrap">
+      <canvas id="game-canvas"></canvas>
+      <canvas id="scene-fade" class="scene-fade"></canvas>
+      <div id="mobile-controls" class="mobile-controls">
+        <div id="mobile-joystick" class="mobile-joystick">
+          <div id="mobile-joy-knob" class="mobile-joy-knob"></div>
+        </div>
+        <div class="mobile-action-btns">
+          <button id="mobile-btn-act" type="button" class="mobile-act-btn">E</button>
+          <button id="mobile-btn-jump" type="button" class="mobile-act-btn">▲</button>
+        </div>
+      </div>
+
+      <!-- Collapsible Chat History Log -->
+      <aside id="chat-log-panel" class="rpg-box chat-log-panel">
+        <div class="panel-head">
+          <span>Room Chat</span>
+          <small>/help for emotes</small>
+        </div>
+        <div id="chat-log" class="chat-log"></div>
+      </aside>
+
+      <div id="toast" class="toast hidden"></div>
+
+      <!-- LIVE NON-BLOCKING FISH STORAGE SIDE PANEL -->
+      <aside id="fish-storage-panel" class="rpg-box fish-storage-panel hidden">
+        <div class="modal-header" style="margin-bottom:6px;padding-bottom:6px;font-size:14px;">
+          <span>🐟 Fish Storage</span>
+          <button id="fishing-close" class="rpg-btn tiny">✕</button>
+        </div>
+        <div id="fishing-bag-stats" class="arcade-status" style="margin-bottom:8px;font-size:12px;">Species: 0/22</div>
+        <div id="fishing-bag-list" class="fish-grid"></div>
+      </aside>
+
+      <!-- Compact Voice Quality & Mic Popover -->
+      <div id="voice-settings-pop" class="rpg-box voice-pop hidden">
+        <div class="modal-header" style="margin-bottom:6px;padding-bottom:4px;font-size:13px;">
+          <span>🎙️ Voice Quality (Opus 96kbps)</span>
+          <button id="btn-voice-settings-close" class="rpg-btn tiny">✕</button>
+        </div>
+        <label class="mini-label">Microphone Device</label>
+        <select id="voice-mic-select" class="voice-select"></select>
+        <label class="mini-label">Voice Volume</label>
+        <input id="voice-vol-slider" type="range" min="0" max="100" value="100" style="width:100%;accent-color:var(--red);" />
+        <label class="check-row">
+          <input id="voice-hifi-check" type="checkbox" />
+          <span><b>Headset Hi-Fi Mode</b> (raw 48kHz, disables browser AGC/NR pumping)</span>
+        </label>
+        <label class="check-row">
+          <input id="voice-duck-check" type="checkbox" checked />
+          <span><b>Auto-Duck Jukebox</b> (lower music while friends talk)</span>
+        </label>
+      </div>
+    </main>
+
+    <!-- BOTTOM CLASSIC MMO CHAT + EMOTE BAR -->
+    <footer class="bottom-hud rpg-bar">
+      <form id="chat-form" class="chat-form">
+        <button type="button" id="btn-toggle-log" class="rpg-btn small" title="Show/Hide Chat Log">💬 Log</button>
+        <input id="chat-input" type="text" maxlength="220" placeholder="Say something cozy... (or /dance, /sit, /heart, /pet)" autocomplete="off" />
+        <button type="submit" class="rpg-btn primary small">Send</button>
+      </form>
+
+      <div class="emote-dock">
+        <div class="dock-group" title="Overhead Emotes (Keys 1-8)">
+          <button class="emote-btn" data-bubble-emote="heart" title="Heart (1)">❤️</button>
+          <button class="emote-btn" data-bubble-emote="sweat" title="Sweatdrop (2)">💧</button>
+          <button class="emote-btn" data-bubble-emote="laugh" title="Laugh (3)">😆</button>
+          <button class="emote-btn" data-bubble-emote="music" title="Music (4)">🎵</button>
+          <button class="emote-btn" data-bubble-emote="zzz" title="Sleepy (5)">💤</button>
+          <button class="emote-btn" data-bubble-emote="shock" title="Shock! (6)">❗</button>
+          <button class="emote-btn" data-bubble-emote="think" title="Curious? (7)">❓</button>
+          <button class="emote-btn" data-bubble-emote="angry" title="Grumpy (8)">💢</button>
+        </div>
+
+        <div class="dock-group" title="Character Actions">
+          <button class="rpg-btn tiny" data-action-emote="sit">Sit</button>
+          <button class="rpg-btn tiny" data-action-emote="wave">Wave</button>
+          <button class="rpg-btn tiny" data-action-emote="dance">Dance</button>
+          <button class="rpg-btn tiny" data-action-emote="cheer">Cheer</button>
+          <button class="rpg-btn tiny" data-action-emote="sleep">Nap</button>
+        </div>
+
+        <div class="dock-group" title="Hold Cozy Prop">
+          <button class="emote-btn" data-prop-btn="coffee" title="Hold Coffee">☕</button>
+          <button class="emote-btn" data-prop-btn="glowstick" title="Hold Glowstick">✨</button>
+          <button class="emote-btn" data-prop-btn="umbrella" title="Hold Umbrella">☂️</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- JUKEBOX MODAL -->
+  <div id="jukebox-modal" class="modal-backdrop hidden">
+    <div class="rpg-box jukebox-card">
+      <div class="modal-header">
+        <span>♪ Room Synced Jukebox</span>
+        <button id="jb-close" class="rpg-btn tiny">✕</button>
+      </div>
+
+      <div class="jb-now-box">
+        <div>
+          <div id="jb-now-title" class="jb-title">Sunlit Town Morning</div>
+          <div id="jb-now-meta" class="muted">House Jukebox</div>
+        </div>
+        <div class="jb-controls">
+          <button id="jb-play-pause" class="rpg-btn small">⏸ Pause</button>
+          <button id="jb-skip" class="rpg-btn small">⏭ Skip</button>
+        </div>
+      </div>
+
+      <!-- YouTube & Spotify Players -->
+      <div id="yt-player-wrap" class="yt-wrap hidden">
+        <div id="yt-player-host"></div>
+      </div>
+      <div id="spotify-embed-wrap" class="spotify-wrap"></div>
+
+      <!-- Search or Paste YouTube / Spotify -->
+      <form id="jb-search-form" class="jb-search-form">
+        <input id="jb-search-input" type="text" placeholder="Search song or paste YouTube / Spotify track link..." />
+        <button type="submit" class="rpg-btn primary small">Find</button>
+      </form>
+      <div id="jb-search-results" class="jb-list"></div>
+
+      <div class="jb-columns">
+        <div>
+          <div class="section-title">Built-in Cozy Tracks (Always Synced)</div>
+          <div id="jb-builtin-list" class="jb-list"></div>
+        </div>
+        <div>
+          <div class="section-title">Up Next Queue</div>
+          <div id="jb-queue-list" class="jb-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRO PER-SLICE PIXEL STUDIO MODAL -->
+  <div id="studio-modal" class="modal-backdrop hidden">
+    <div class="rpg-box studio-card">
+      <div class="modal-header">
+        <span>🎨 Live Sprite Pixel Studio (64×64 Per-Slice Editor)</span>
+        <div class="modal-header-actions">
+          <button id="studio-save" class="rpg-btn primary small">💾 Save &amp; Apply</button>
+          <button id="studio-close" class="rpg-btn tiny">✕</button>
+        </div>
+      </div>
+
+      <div class="studio-layout">
+        <!-- LEFT: Animation Row & Live Preview -->
+        <div class="studio-col presets-col">
+          <div class="section-title">1. Animation Row</div>
+          <div class="pose-grid">
+            <button class="tab-btn active" data-studio-row="0">Idle L</button>
+            <button class="tab-btn" data-studio-row="1">Idle R</button>
+            <button class="tab-btn" data-studio-row="2">Walk L</button>
+            <button class="tab-btn" data-studio-row="3">Walk R</button>
+            <button class="tab-btn" data-studio-row="4">Run L</button>
+            <button class="tab-btn" data-studio-row="5">Run R</button>
+            <button class="tab-btn" data-studio-row="6">Jump L</button>
+            <button class="tab-btn" data-studio-row="7">Jump R</button>
+          </div>
+
+          <div class="section-title" style="margin-top:12px;">Live 6-Frame Preview</div>
+          <div class="preview-box">
+            <canvas id="studio-preview"></canvas>
+            <div class="preview-anims">
+              <button class="rpg-btn tiny active" data-preview-anim="idle">Idle</button>
+              <button class="rpg-btn tiny" data-preview-anim="walk">Walk</button>
+              <button class="rpg-btn tiny" data-preview-anim="run">Run</button>
+              <button class="rpg-btn tiny" data-preview-anim="jump">Jump</button>
+            </div>
+          </div>
+
+          <div class="section-title" style="margin-top:12px;">Slice Assists</div>
+          <button id="studio-copy-next" class="rpg-btn small accent full">➡ Copy Frame → Next</button>
+          <button id="studio-flip-opp" class="rpg-btn small full" style="margin-top:5px;">⇄ Flip ↔ Opposite Dir</button>
+          <button id="studio-reset-slice" class="rpg-btn small danger full" style="margin-top:5px;">↺ Reset Slice to Original</button>
+        </div>
+
+        <!-- CENTER: 6-Frame Strip + Zoomable 64x64 Canvas -->
+        <div class="studio-col canvas-col">
+          <div class="studio-canvas-bar">
+            <span class="section-title" style="margin:0;">2. Slice Canvas (64×64)</span>
+            <div class="zoom-controls">
+              <button id="studio-zoom-out" class="rpg-btn tiny" title="Zoom Out">−</button>
+              <span id="studio-zoom-label" class="zoom-label">6×</span>
+              <button id="studio-zoom-in" class="rpg-btn tiny" title="Zoom In">+</button>
+            </div>
+          </div>
+
+          <div id="studio-frame-strip" class="frame-strip"></div>
+
+          <div class="canvas-frame zoom-scroll">
+            <canvas id="studio-canvas"></canvas>
+          </div>
+
+          <div class="assist-bar">
+            <label><input id="studio-mirror" type="checkbox" /> Mirror X</label>
+            <label><input id="studio-onion" type="checkbox" /> Onion Skin</label>
+            <label><input id="studio-grid" type="checkbox" checked /> Grid</label>
+          </div>
+        </div>
+
+        <!-- RIGHT: Pro Pixel Tools & Palette -->
+        <div class="studio-col tools-col">
+          <div class="section-title">3. Pixel Tools &amp; Palette</div>
+          <div class="tool-grid">
+            <button class="rpg-btn small active" data-studio-tool="pencil">✏️ Pencil</button>
+            <button class="rpg-btn small" data-studio-tool="eraser">🧽 Eraser</button>
+            <button class="rpg-btn small" data-studio-tool="fill">🪣 Bucket</button>
+            <button class="rpg-btn small" data-studio-tool="picker">💉 Picker</button>
+            <button class="rpg-btn small" data-studio-tool="line">📏 Line</button>
+            <button id="studio-clear-slice" class="rpg-btn small danger">🗑 Clear</button>
+          </div>
+
+          <div class="inline-row" style="margin-top:8px;">
+            <label class="mini-label">Brush:</label>
+            <select id="studio-brush-size">
+              <option value="1">1 px</option>
+              <option value="2">2 px</option>
+              <option value="3">3 px</option>
+            </select>
+            <input id="studio-color-picker" type="color" value="#d96b43" title="Custom Color" />
+          </div>
+
+          <div class="tool-grid" style="margin-top:8px;">
+            <button id="studio-undo" class="rpg-btn tiny">↶ Undo</button>
+            <button id="studio-redo" class="rpg-btn tiny">↷ Redo</button>
+          </div>
+
+          <div class="section-title" style="margin-top:10px;">GBA Warm Palette</div>
+          <div id="studio-palette" class="palette-grid"></div>
+          <div class="muted" style="margin-top:8px;font-size:11px;line-height:1.4;">
+            Tip: Use <b>Mouse Wheel</b> or <b>− / +</b> to zoom in up to <b>12×</b> for pixel-perfect edits!
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ARCADE CABINET 1: PIXEL CHESS -->
+  <div id="chess-modal" class="modal-backdrop hidden">
+    <div class="rpg-box chess-card">
+      <div class="modal-header">
+        <span>♟ Starlight Arcade — PIXEL CHESS</span>
+        <button id="chess-close" class="rpg-btn tiny">✕ Leave Cabinet</button>
+      </div>
+      <div id="chess-status" class="arcade-status">Connecting to cabinet...</div>
+      <div class="chess-seats">
+        <div>♔ White: <b id="chess-white-seat">Open</b> <button id="chess-join-white" class="rpg-btn tiny">Sit White</button></div>
+        <div>♚ Black: <b id="chess-black-seat">Open</b> <button id="chess-join-black" class="rpg-btn tiny">Sit Black</button></div>
+      </div>
+      <div id="chess-board" class="chess-board"></div>
+      <div class="chess-footer">
+        <span id="chess-spectators" class="muted">No spectators</span>
+        <div>
+          <button id="chess-spectate" class="rpg-btn tiny">👁 Spectate</button>
+          <button id="chess-resign" class="rpg-btn tiny danger">🏳 Resign</button>
+          <button id="chess-rematch" class="rpg-btn tiny primary">↻ Rematch</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ARCADE CABINET 2: CRASH TURBO RACER -->
+  <div id="racer-modal" class="modal-backdrop hidden">
+    <div class="rpg-box racer-card">
+      <div class="modal-header">
+        <span>🏎 Starlight Arcade — CRASH TURBO (Brutal Combat Race)</span>
+        <div class="modal-header-actions">
+          <button id="racer-start" class="rpg-btn primary small">🏁 START RACE</button>
+          <button id="racer-close" class="rpg-btn tiny">✕ Leave Cabinet</button>
+        </div>
+      </div>
+      <div id="racer-status" class="arcade-status">Ready on the grid!</div>
+      <div id="racer-hud" class="racer-hud"></div>
+      <canvas id="racer-canvas"></canvas>
+    </div>
+  </div>
+
+  <script type="module" src="/js/main.js"></script>
+</body>
+</html>

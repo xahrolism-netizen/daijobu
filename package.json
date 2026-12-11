@@ -1,0 +1,19 @@
+{
+  "name": "daijobu-lobby",
+  "version": "1.0.0",
+  "description": "Cozy GBA-style 2D multiplayer sidescroller hangout lobby with live pixel character studio, synced jukebox, and arcade minigames",
+  "main": "server/index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server/index.js",
+    "deploy": "wrangler deploy",
+    "preview": "wrangler dev"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "wrangler": "^4.173.1"
+  }
+}

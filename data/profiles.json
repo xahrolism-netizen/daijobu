@@ -1,0 +1,220 @@
+{
+  "asdasd": {
+    "username": "asdasd",
+    "createdAt": 1796738177550,
+    "lastSeen": 1796738290049,
+    "appearance": {
+      "skin": "#f6d2b5",
+      "hairStyle": 0,
+      "hairColor": "#5b3a29",
+      "eyeColor": "#2d4b73",
+      "outfitStyle": 0,
+      "outfitColor": "#d96b43",
+      "outfitAccent": "#f5d76e",
+      "hatStyle": 0,
+      "hatColor": "#c04851",
+      "useBlankMannequin": false,
+      "customLayers": {
+        "hair": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAoCAYAAACfKfiZAAAApElEQVR4AeyWsQqAMAxE1S9zdPVLXR39M+WGQAhtTBtElBMO09Tkjjc5DS8/3w1wLOspykDsIgDjjKmebQ5QMkfPkza0dTiAGNgF2XMoAMx7jeZ9G73ZUIC7JTWDyFwoAAz0MtRW+MYqQi4cAMvFFLWV3OFt77xzUwBvkb5DCJHul+pHApSMaj0GIAESIAESIAESIAES+D+B2r+g9EmABEiABC4AAAD//2OyzosAAAAGSURBVAMAwZ5EUQdnnJQAAAAASUVORK5CYII=",
+        "outfit": null,
+        "hat": null,
+        "overlay": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAoCAYAAACfKfiZAAAAa0lEQVR4AeyWMQ5AERAF/3cypdZJtUo3Iy7gbSzRjGSrzbNjRCJ8jxcAGMCAyUBLue+WeuUmALWJpy8B5sk9A1ReAniGW7IASAOxlt9bq6uQAKvwiR4AGMAABjCAAQxg4LoB9WkBAAMYwMAAAAD//yjpsA4AAAAGSURBVAMAyl5EUUHJjdUAAAAASUVORK5CYII="
+      }
+    },
+    "petsGiven": 1,
+    "chessWins": 0,
+    "raceWins": 0
+  },
+  "asdsad": {
+    "username": "asdsad",
+    "createdAt": 1796738318061,
+    "lastSeen": 1796747713890,
+    "appearance": {
+      "skin": "#f6d2b5",
+      "hairStyle": 0,
+      "hairColor": "#5b3a29",
+      "eyeColor": "#2d4b73",
+      "outfitStyle": 0,
+      "outfitColor": "#d96b43",
+      "outfitAccent": "#f5d76e",
+      "hatStyle": 0,
+      "hatColor": "#c04851",
+      "useBlankMannequin": false,
+      "customLayers": {
+        "hair": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAoCAYAAACfKfiZAAABEUlEQVR4AezWywkCQRCEYTUKL2Zg/pGYgRezUL5DwTA7s7sgKkILP9VT/dimT54OP/797wLXy/kZ3jni8AL94NF766PpoWu1wwU03O6PI4UYhoEHHsRhK5+66GKBDKBBsZjCRyFuUcOP9jl+64kXCzCDYYmjvWdoUCOmLby+L/nVBTQqjIqRd5QHH4EYyfPEUbmwWEBRkrR/G8SPJh+NT9c8M7BYgAnNMKh9iyEHMdSBh3g0xM+bThcwDIq2MDj0tWbMcmqnC/RNBkET2th7hjmzHH+4gCYfgCJv2jLy2rx4T81wgTQbgP4djz9jT43e6QKS36AWqAvUBeoCdYG6QF2gLvDxC2z9qakF6gJ1gbrACwAA///MBBQaAAAABklEQVQDALE41FHA7JfAAAAAAElFTkSuQmCC",
+        "outfit": null,
+        "hat": null,
+        "overlay": null
+      }
+    },
+    "petsGiven": 10,
+    "chessWins": 0,
+    "raceWins": 0
+  },
+  "herotest": {
+    "username": "HeroTest",
+    "createdAt": 1796741085285,
+    "lastSeen": 1796741085285,
+    "appearance": {
+      "skin": "#f6d2b5",
+      "hairStyle": 0,
+      "hairColor": "#5b3a29",
+      "eyeColor": "#2d4b73",
+      "outfitStyle": 0,
+      "outfitColor": "#d96b43",
+      "outfitAccent": "#f5d76e",
+      "hatStyle": 0,
+      "hatColor": "#c04851",
+      "useBlankMannequin": false,
+      "customLayers": {
+        "hair": null,
+        "outfit": null,
+        "hat": null,
+        "overlay": null
+      }
+    },
+    "petsGiven": 1,
+    "chessWins": 0,
+    "raceWins": 0
+  },
+  "weqwe": {
+    "username": "weqwe",
+    "createdAt": 1796747753214,
+    "lastSeen": 1797009283251,
+    "appearance": {
+      "skin": "#fff0e1",
+      "hairStyle": 1,
+      "hairColor": "#c85a68",
+      "eyeColor": "#486c52",
+      "outfitStyle": 1,
+      "outfitColor": "#4e8098",
+      "outfitAccent": "#f2e8cf",
+      "hatStyle": 2,
+      "hatColor": "#e9c46a",
+      "useBlankMannequin": false,
+      "spriteEdits": {}
+    },
+    "petsGiven": 18,
+    "chessWins": 0,
+    "raceWins": 0,
+    "fishBag": {
+      "perch": {
+        "id": "perch",
+        "name": "Sunlit Perch",
+        "rarity": "Common",
+        "icon": "🐠",
+        "count": 1,
+        "bestWeight": 0.74,
+        "lastCaughtAt": 1796749709770
+      },
+      "minnow": {
+        "id": "minnow",
+        "name": "Silver Minnow",
+        "rarity": "Common",
+        "icon": "🐟",
+        "count": 1,
+        "bestWeight": 0.15,
+        "lastCaughtAt": 1796749771037
+      },
+      "jellyfish": {
+        "id": "jellyfish",
+        "name": "Moon Jellyfish",
+        "rarity": "Uncommon",
+        "icon": "🐟",
+        "count": 1,
+        "bestWeight": 0.5,
+        "lastCaughtAt": 1796750415462
+      },
+      "blue_tang": {
+        "id": "blue_tang",
+        "name": "Cerulean Perch",
+        "rarity": "Common",
+        "icon": "🐟",
+        "count": 1,
+        "bestWeight": 0.92,
+        "lastCaughtAt": 1796750423829
+      },
+      "idol": {
+        "id": "idol",
+        "name": "Royal Bannerfish",
+        "rarity": "Uncommon",
+        "icon": "🐟",
+        "count": 1,
+        "bestWeight": 0.69,
+        "lastCaughtAt": 1796750431895
+      },
+      "goldfish": {
+        "id": "goldfish",
+        "name": "Fan-Tail Goldfish",
+        "rarity": "Common",
+        "icon": "🐟",
+        "count": 5,
+        "bestWeight": 0.61,
+        "lastCaughtAt": 1796834136600
+      },
+      "clownfish": {
+        "id": "clownfish",
+        "name": "Coral Clownfish",
+        "rarity": "Common",
+        "icon": "🐟",
+        "count": 1,
+        "bestWeight": 0.36,
+        "lastCaughtAt": 1796834150633
+      },
+      "turtle": {
+        "id": "turtle",
+        "name": "Mossy Sea Turtle",
+        "rarity": "Uncommon",
+        "icon": "🐟",
+        "count": 1,
+        "bestWeight": 10.44,
+        "lastCaughtAt": 1796834504529
+      },
+      "cricket": {
+        "id": "cricket",
+        "name": "Grass Cricket",
+        "rarity": "Uncommon",
+        "icon": "🐟",
+        "count": 1,
+        "bestWeight": 0.02,
+        "lastCaughtAt": 1797007560731
+      },
+      "butterfly": {
+        "id": "butterfly",
+        "name": "Meadow Butterfly",
+        "rarity": "Common",
+        "icon": "🐟",
+        "count": 3,
+        "bestWeight": 0.03,
+        "lastCaughtAt": 1797009283251
+      },
+      "frog": {
+        "id": "frog",
+        "name": "Lake Frog",
+        "rarity": "Rare",
+        "icon": "🐟",
+        "count": 3,
+        "bestWeight": 0.25,
+        "lastCaughtAt": 1797007607767
+      },
+      "puffer": {
+        "id": "puffer",
+        "name": "Spiky Pufferfish",
+        "rarity": "Common",
+        "icon": "🐟",
+        "count": 1,
+        "bestWeight": 1.19,
+        "lastCaughtAt": 1797007782524
+      },
+      "golden_beetle": {
+        "id": "golden_beetle",
+        "name": "Golden Beetle",
+        "rarity": "Legendary",
+        "icon": "🐟",
+        "count": 1,
+        "bestWeight": 0.08,
+        "lastCaughtAt": 1797009021647
+      }
+    }
+  }
+}
