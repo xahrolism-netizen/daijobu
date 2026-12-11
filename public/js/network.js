@@ -20,7 +20,8 @@ export class NetworkClient {
       try { this.ws.close(); } catch {}
     }
 
-    const customWs = new URLSearchParams(location.search).get('ws') || window.DAIJOBU_WS_URL;
+    const isLocal = ['localhost', '127.0.0.1'].includes(location.hostname);
+    const customWs = new URLSearchParams(location.search).get('ws') || window.DAIJOBU_WS_URL || (isLocal ? null : 'wss://daijobu-production.up.railway.app');
     const proto = location.protocol === 'https:' ? 'wss:' : 'ws:';
     const url = customWs || `${proto}//${location.host}`;
     this.offlineMode = false;
